@@ -136,31 +136,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function fetchRegionData(provId, kabId, kecId) {
-        const baseUrl = 'https://www.emsifa.com/api-wilayah-indonesia/api';
+        const baseUrl = 'https://ibnux.github.io/data-indonesia';
         let resProv = '', resKab = '', resKec = '';
 
         try {
             // Fetch Province
-            const provRes = await fetch(`${baseUrl}/provinces.json`);
+            const provRes = await fetch(`${baseUrl}/provinsi.json`);
             if (!provRes.ok) throw new Error('API error');
             const provinces = await provRes.json();
             const province = provinces.find(p => p.id === provId);
-            resProv = province ? toTitleCase(province.name) : `Provinsi (${provId})`;
+            resProv = province ? toTitleCase(province.nama) : `Provinsi (${provId})`;
 
             // Fetch Regency
-            const kabRes = await fetch(`${baseUrl}/regencies/${provId}.json`);
+            const kabRes = await fetch(`${baseUrl}/kabupaten/${provId}.json`);
             if (kabRes.ok) {
                 const regencies = await kabRes.json();
                 const regency = regencies.find(r => r.id === kabId);
-                resKab = regency ? toTitleCase(regency.name) : `Kab/Kota (${kabId})`;
+                resKab = regency ? toTitleCase(regency.nama) : `Kab/Kota (${kabId})`;
             }
 
             // Fetch District
-            const kecRes = await fetch(`${baseUrl}/districts/${kabId}.json`);
+            const kecRes = await fetch(`${baseUrl}/kecamatan/${kabId}.json`);
             if (kecRes.ok) {
                 const districts = await kecRes.json();
                 const district = districts.find(d => d.id === kecId);
-                resKec = district ? toTitleCase(district.name) : `Kecamatan (${kecId})`;
+                resKec = district ? toTitleCase(district.nama) : `Kecamatan (${kecId})`;
             }
 
         } catch (e) {
