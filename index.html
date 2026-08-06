@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIK Extractor Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>NIK <span class="highlight">Extractor</span></h1>
+            <p>Dekode identitas KTP secara instan, aman, dan akurat.</p>
+        </header>
+
+        <div class="card glassmorphism">
+            <div class="input-group">
+                <label for="nikInput">Nomor Induk Kependudukan (16 Digit)</label>
+                <input type="text" id="nikInput" maxlength="16" placeholder="Masukkan 16 digit NIK..." autocomplete="off">
+                <div class="error-msg" id="errorMsg"></div>
+            </div>
+            <button id="extractBtn" class="btn-primary">Ekstrak Data</button>
+        </div>
+
+        <div id="resultCard" class="card glassmorphism hidden">
+            <div class="loader hidden" id="loader">
+                <div class="spinner"></div>
+                <p>Mengambil data wilayah...</p>
+            </div>
+            
+            <div id="resultContent" class="hidden">
+                <div class="result-header">
+                    <h2><span class="status-icon">✅</span> Validasi Sukses</h2>
+                </div>
+                
+                <div class="data-grid">
+                    <div class="data-item">
+                        <span class="label">Provinsi</span>
+                        <span class="value" id="resProvinsi">-</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="label">Kabupaten/Kota</span>
+                        <span class="value" id="resKota">-</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="label">Kecamatan</span>
+                        <span class="value" id="resKecamatan">-</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="label">Jenis Kelamin</span>
+                        <span class="value" id="resGender">-</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="label">Tanggal Lahir</span>
+                        <span class="value" id="resTglLahir">-</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="label">Usia</span>
+                        <span class="value" id="resUsia">-</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="label">Status KTP</span>
+                        <span class="value badge" id="resStatus">-</span>
+                    </div>
+                    <div class="data-item">
+                        <span class="label">Nomor Urut</span>
+                        <span class="value" id="resUrut">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
