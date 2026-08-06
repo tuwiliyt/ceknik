@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function fetchRegionData(provId, kabId, kecId) {
-        const baseUrl = 'https://emsifa.github.io/api-wilayah-indonesia/api';
+        const baseUrl = 'https://www.emsifa.com/api-wilayah-indonesia/api';
         let resProv = '', resKab = '', resKec = '';
 
         try {
